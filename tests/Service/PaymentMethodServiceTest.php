@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Debi\Tests\Service;
 
+use Debi\Resource\CreditCardBin;
 use Debi\Resource\PaymentMethod;
 use Debi\Service\PaymentMethodService;
 use PHPUnit\Framework\Attributes\Test;
@@ -66,6 +67,19 @@ final class PaymentMethodServiceTest extends ServiceTestCase
         $call = $this->http->lastCall();
         $this->assertCalled('POST', '/v1/payment_methods/' . self::ID . '/attach');
         $this->assertSame('{"customer":"' . self::CUSTOMER_ID . '"}', $call['body']);
+    }
+
+    #[Test]
+    public function lookup_bin_posts_the_bin_and_hydrates_card_metadata(): void
+    {
+        $this->queueRaw(['network' => 'visa', 'funding' => 'credit', 'issuer' => null]);
+
+        $bin = $this->service->lookupBin('450799');
+
+        $this->assertInstanceOf(CreditCardBin::class, $bin);
+        $this->assertSame('visa', $bin->network);
+        $this->assertCalled('POST', '/v1/payment_methods/cc_bins');
+        $this->assertSame('{"bin":"450799"}', $this->http->lastCall()['body']);
     }
 
     #[Test]

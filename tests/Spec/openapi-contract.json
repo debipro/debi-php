@@ -1,0 +1,854 @@
+{
+    "source": {
+        "repository": "debipro/openapi",
+        "commit": "fac4e8bc8a48bb2df55e9e4dfdfa5791711f022c",
+        "spec_version": "2026-09-03"
+    },
+    "operations": {
+        "AccountGetAccount": {
+            "method": "GET",
+            "path": "/v1/account"
+        },
+        "AccountGetAvailablePaymentMethods": {
+            "method": "GET",
+            "path": "/v1/account/payment_methods"
+        },
+        "AccountUpdateAccount": {
+            "method": "PUT",
+            "path": "/v1/account"
+        },
+        "BillingPortalConfigurationsCreate": {
+            "method": "POST",
+            "path": "/v1/billing_portal/configurations"
+        },
+        "BillingPortalConfigurationsList": {
+            "method": "GET",
+            "path": "/v1/billing_portal/configurations"
+        },
+        "BillingPortalConfigurationsRetrieve": {
+            "method": "GET",
+            "path": "/v1/billing_portal/configurations/{id}"
+        },
+        "BillingPortalConfigurationsUpdate": {
+            "method": "PUT",
+            "path": "/v1/billing_portal/configurations/{id}"
+        },
+        "BillingPortalSessionsCreate": {
+            "method": "POST",
+            "path": "/v1/billing_portal/sessions"
+        },
+        "CustomersArchiveCustomer": {
+            "method": "POST",
+            "path": "/v1/customers/{id}/actions/archive"
+        },
+        "CustomersCreateCustomer": {
+            "method": "POST",
+            "path": "/v1/customers"
+        },
+        "CustomersGetCustomer": {
+            "method": "GET",
+            "path": "/v1/customers/{id}"
+        },
+        "CustomersGetCustomers": {
+            "method": "GET",
+            "path": "/v1/customers"
+        },
+        "CustomersRestoreCustomer": {
+            "method": "POST",
+            "path": "/v1/customers/{id}/actions/restore"
+        },
+        "CustomersSearch": {
+            "method": "GET",
+            "path": "/v1/customers/search"
+        },
+        "CustomersUpdateCustomer": {
+            "method": "PUT",
+            "path": "/v1/customers/{id}"
+        },
+        "EventsGetEvent": {
+            "method": "GET",
+            "path": "/v1/events/{id}"
+        },
+        "EventsResendEvent": {
+            "method": "POST",
+            "path": "/v1/events/{id}/actions/resend"
+        },
+        "GatewaysCreateGateway": {
+            "method": "POST",
+            "path": "/v1/gateways"
+        },
+        "GatewaysCreateMercadoPagoGateway": {
+            "method": "POST",
+            "path": "/v1/gateways/mercado-pago"
+        },
+        "GatewaysGetGateway": {
+            "method": "GET",
+            "path": "/v1/gateways/{id}"
+        },
+        "GatewaysUpdateGateway": {
+            "method": "PUT",
+            "path": "/v1/gateways/{id}"
+        },
+        "GetEvents": {
+            "method": "GET",
+            "path": "/v1/events"
+        },
+        "GetGateways": {
+            "method": "GET",
+            "path": "/v1/gateways"
+        },
+        "GetImports": {
+            "method": "GET",
+            "path": "/v1/imports"
+        },
+        "GetMandates": {
+            "method": "GET",
+            "path": "/v1/mandates"
+        },
+        "ImportsCancelImport": {
+            "method": "POST",
+            "path": "/v1/imports/{id}/actions/cancel"
+        },
+        "ImportsGetImport": {
+            "method": "GET",
+            "path": "/v1/imports/{id}"
+        },
+        "ImportsListImportRows": {
+            "method": "GET",
+            "path": "/v1/imports/{id}/rows"
+        },
+        "ImportsProcessImport": {
+            "method": "POST",
+            "path": "/v1/imports/{id}/actions/process"
+        },
+        "LinksCreateLink": {
+            "method": "POST",
+            "path": "/v1/links"
+        },
+        "LinksDeleteLink": {
+            "method": "DELETE",
+            "path": "/v1/links/{id}"
+        },
+        "LinksGetLink": {
+            "method": "GET",
+            "path": "/v1/links/{id}"
+        },
+        "LinksGetLinks": {
+            "method": "GET",
+            "path": "/v1/links"
+        },
+        "LinksSendToCustomers": {
+            "method": "POST",
+            "path": "/v1/links/{id}/actions/sendToCustomers"
+        },
+        "LinksUpdateLink": {
+            "method": "PUT",
+            "path": "/v1/links/{id}"
+        },
+        "MandatesGetMandate": {
+            "method": "GET",
+            "path": "/v1/mandates/{id}"
+        },
+        "MandatesPostMandate": {
+            "method": "POST",
+            "path": "/v1/mandates"
+        },
+        "MandatesRestoreMandate": {
+            "method": "POST",
+            "path": "/v1/mandates/{id}/actions/restore"
+        },
+        "MandatesRevokeMandate": {
+            "method": "POST",
+            "path": "/v1/mandates/{id}/actions/revoke"
+        },
+        "MandatesSearch": {
+            "method": "GET",
+            "path": "/v1/mandates/search"
+        },
+        "PaymentMethodsCreatePaymentMethod": {
+            "method": "POST",
+            "path": "/v1/payment_methods"
+        },
+        "PaymentMethodsGetPaymentMethod": {
+            "method": "GET",
+            "path": "/v1/payment_methods/{id}"
+        },
+        "PaymentMethodsGetPaymentMethods": {
+            "method": "GET",
+            "path": "/v1/payment_methods"
+        },
+        "PaymentMethodsLookupCreditCardBin": {
+            "method": "POST",
+            "path": "/v1/payment_methods/cc_bins"
+        },
+        "PaymentMethodsSearch": {
+            "method": "GET",
+            "path": "/v1/payment_methods/search"
+        },
+        "PaymentsCancelPayment": {
+            "method": "POST",
+            "path": "/v1/payments/{id}/actions/cancel"
+        },
+        "PaymentsCreatePayment": {
+            "method": "POST",
+            "path": "/v1/payments"
+        },
+        "PaymentsGetPayment": {
+            "method": "GET",
+            "path": "/v1/payments/{id}"
+        },
+        "PaymentsGetPayments": {
+            "method": "GET",
+            "path": "/v1/payments"
+        },
+        "PaymentsRetryPayment": {
+            "method": "POST",
+            "path": "/v1/payments/{id}/actions/retry"
+        },
+        "PaymentsSearch": {
+            "method": "GET",
+            "path": "/v1/payments/search"
+        },
+        "PaymentsStopAutoRetryingPayment": {
+            "method": "POST",
+            "path": "/v1/payments/{id}/actions/stop_auto_retrying"
+        },
+        "PaymentsUpdatePayment": {
+            "method": "PUT",
+            "path": "/v1/payments/{id}"
+        },
+        "PostImport": {
+            "method": "POST",
+            "path": "/v1/imports"
+        },
+        "RefundsCreateRefund": {
+            "method": "POST",
+            "path": "/v1/refunds"
+        },
+        "RefundsGetRefund": {
+            "method": "GET",
+            "path": "/v1/refunds/{id}"
+        },
+        "RefundsGetRefunds": {
+            "method": "GET",
+            "path": "/v1/refunds"
+        },
+        "SessionsCreateSession": {
+            "method": "POST",
+            "path": "/v1/sessions"
+        },
+        "SessionsGetSession": {
+            "method": "GET",
+            "path": "/v1/sessions/{id}"
+        },
+        "SubscriptionsCancelSubscription": {
+            "method": "POST",
+            "path": "/v1/subscriptions/{id}/actions/cancel"
+        },
+        "SubscriptionsCreateSubscription": {
+            "method": "POST",
+            "path": "/v1/subscriptions"
+        },
+        "SubscriptionsGetSubscription": {
+            "method": "GET",
+            "path": "/v1/subscriptions/{id}"
+        },
+        "SubscriptionsGetSubscriptions": {
+            "method": "GET",
+            "path": "/v1/subscriptions"
+        },
+        "SubscriptionsPauseSubscription": {
+            "method": "POST",
+            "path": "/v1/subscriptions/{id}/actions/pause"
+        },
+        "SubscriptionsResumeSubscription": {
+            "method": "POST",
+            "path": "/v1/subscriptions/{id}/actions/resume"
+        },
+        "SubscriptionsSearch": {
+            "method": "GET",
+            "path": "/v1/subscriptions/search"
+        },
+        "SubscriptionsUpdateSubscription": {
+            "method": "PUT",
+            "path": "/v1/subscriptions/{id}"
+        },
+        "WebhooksCreateWebhook": {
+            "method": "POST",
+            "path": "/v1/webhooks"
+        },
+        "WebhooksDeleteWebhook": {
+            "method": "DELETE",
+            "path": "/v1/webhooks/{id}"
+        },
+        "WebhooksGetWebhook": {
+            "method": "GET",
+            "path": "/v1/webhooks/{id}"
+        },
+        "WebhooksGetWebhookMessages": {
+            "method": "GET",
+            "path": "/v1/webhooks/{id}/messages"
+        },
+        "WebhooksGetWebhooks": {
+            "method": "GET",
+            "path": "/v1/webhooks"
+        },
+        "WebhooksResendWebhookMessage": {
+            "method": "POST",
+            "path": "/v1/webhook_messages/{id}/actions/resend"
+        },
+        "WebhooksUpdateWebhook": {
+            "method": "PUT",
+            "path": "/v1/webhooks/{id}"
+        },
+        "attachPaymentMethodToCustomer": {
+            "method": "POST",
+            "path": "/v1/payment_methods/{id}/attach"
+        },
+        "confirmPayment": {
+            "method": "POST",
+            "path": "/v1/payments/{id}/actions/confirm"
+        },
+        "createExport": {
+            "method": "POST",
+            "path": "/v1/exports"
+        },
+        "detachPaymentMethodFromCustomer": {
+            "method": "POST",
+            "path": "/v1/payment_methods/{id}/detach"
+        },
+        "disableGateway": {
+            "method": "POST",
+            "path": "/v1/gateways/{id}/actions/disable"
+        },
+        "enableGateway": {
+            "method": "POST",
+            "path": "/v1/gateways/{id}/actions/enable"
+        },
+        "getPaymentTransaction": {
+            "method": "GET",
+            "path": "/v1/payments/{id}/transaction"
+        },
+        "getPaymentTransactionMatchCandidates": {
+            "method": "GET",
+            "path": "/v1/payments/{id}/transaction/match_candidates"
+        },
+        "listCustomerPaymentMethods": {
+            "method": "GET",
+            "path": "/v1/customers/{id}/payment_methods"
+        },
+        "listExports": {
+            "method": "GET",
+            "path": "/v1/exports"
+        },
+        "matchPaymentTransaction": {
+            "method": "POST",
+            "path": "/v1/payments/{id}/transaction/match"
+        },
+        "retrieveExport": {
+            "method": "GET",
+            "path": "/v1/exports/{id}"
+        }
+    },
+    "schemas": {
+        "Account": {
+            "properties": [
+                "address",
+                "allowed_iframe_domains",
+                "available_payment_methods",
+                "country",
+                "currency",
+                "customer_portal",
+                "email",
+                "environment",
+                "id",
+                "invoice_kind",
+                "livemode",
+                "locality",
+                "mobile_number",
+                "name",
+                "object",
+                "phone",
+                "province",
+                "supports_binary_mode",
+                "suspend_submissions",
+                "tax_id"
+            ],
+            "deprecated": [
+                "mobile_number"
+            ]
+        },
+        "AvailablePaymentMethods": {
+            "properties": [
+                "card",
+                "cbu",
+                "cvu",
+                "mercadopago",
+                "sepa_debit",
+                "transfer",
+                "virtualpos"
+            ]
+        },
+        "BillingPortalConfiguration": {
+            "properties": [
+                "active",
+                "business_profile",
+                "created_at",
+                "default_return_url",
+                "features",
+                "id",
+                "is_default",
+                "livemode",
+                "login_page",
+                "metadata",
+                "object",
+                "payment_method_options",
+                "payment_method_types",
+                "supported_payment_methods",
+                "updated_at"
+            ]
+        },
+        "BillingPortalSession": {
+            "properties": [
+                "billing_portal_configuration_id",
+                "created_at",
+                "customer_id",
+                "id",
+                "livemode",
+                "object",
+                "return_url",
+                "updated_at",
+                "url"
+            ]
+        },
+        "CBU": {
+            "properties": [
+                "bank",
+                "country",
+                "cuit",
+                "fingerprint",
+                "identification",
+                "last_four_digits",
+                "providers"
+            ]
+        },
+        "CVU": {
+            "properties": [
+                "account_number",
+                "fingerprint",
+                "last_four_digits",
+                "providers"
+            ]
+        },
+        "Card": {
+            "properties": [
+                "country",
+                "expiration_month",
+                "expiration_year",
+                "fingerprint",
+                "funding",
+                "issuer",
+                "last_four_digits",
+                "name",
+                "network",
+                "providers"
+            ]
+        },
+        "CreditCardBin": {
+            "properties": [
+                "country",
+                "funding",
+                "issuer",
+                "length",
+                "name",
+                "network",
+                "validation"
+            ]
+        },
+        "Customer": {
+            "properties": [
+                "created_at",
+                "default_payment_method_id",
+                "deleted_at",
+                "email",
+                "gateway_identifier",
+                "id",
+                "identification_number",
+                "identification_type",
+                "livemode",
+                "metadata",
+                "mobile_number",
+                "name",
+                "object",
+                "updated_at"
+            ]
+        },
+        "Event": {
+            "properties": [
+                "created_at",
+                "data",
+                "delivered_at",
+                "id",
+                "livemode",
+                "object",
+                "request_id",
+                "resource",
+                "resource_id",
+                "source",
+                "type"
+            ]
+        },
+        "Export": {
+            "properties": [
+                "begin_date",
+                "created_at",
+                "created_from",
+                "downloaded_at",
+                "end_date",
+                "filename",
+                "id",
+                "livemode",
+                "omitted_payments",
+                "records_count",
+                "status",
+                "type",
+                "updated_at"
+            ]
+        },
+        "Gateway": {
+            "properties": [
+                "approved_at",
+                "code_length",
+                "created_at",
+                "disabled",
+                "id",
+                "livemode",
+                "number",
+                "number_bank_retries",
+                "object",
+                "provider",
+                "supported_payment_methods",
+                "updated_at",
+                "username"
+            ]
+        },
+        "Import": {
+            "properties": [
+                "batch_job",
+                "cancelled_at",
+                "clamped_charge_dates_count",
+                "created_at",
+                "id",
+                "invalid_at",
+                "invalid_rows_count",
+                "livemode",
+                "original_filename",
+                "processed_at",
+                "reading_error_message",
+                "ready_at",
+                "rows_count",
+                "smart_merge",
+                "source_format",
+                "source_format_label",
+                "status",
+                "type",
+                "updated_at",
+                "valid_rows_count"
+            ]
+        },
+        "ImportRow": {
+            "properties": [
+                "created_at",
+                "data",
+                "id",
+                "livemode",
+                "resource",
+                "resource_id",
+                "updated_at",
+                "valid",
+                "validation_error_message"
+            ]
+        },
+        "Link": {
+            "properties": [
+                "binary_mode",
+                "body",
+                "button_text",
+                "created_at",
+                "enabled",
+                "extra_fields",
+                "extra_fields_customer",
+                "id",
+                "kind",
+                "livemode",
+                "metadata",
+                "name_text",
+                "object",
+                "options",
+                "payment_method_options",
+                "payment_method_types",
+                "public_uri",
+                "smart_merge",
+                "success_url",
+                "supported_payment_methods",
+                "title",
+                "updated_at",
+                "user",
+                "uuid"
+            ]
+        },
+        "Links": {
+            "properties": [
+                "first",
+                "last",
+                "next",
+                "prev"
+            ]
+        },
+        "Mandate": {
+            "properties": [
+                "created_at",
+                "customer",
+                "deleted_at",
+                "id",
+                "livemode",
+                "metadata",
+                "object",
+                "payment_method",
+                "status",
+                "updated_at",
+                "uuid"
+            ]
+        },
+        "Mercadopago": {
+            "properties": [
+                "providers"
+            ]
+        },
+        "Meta": {
+            "properties": [
+                "count",
+                "next_cursor",
+                "path",
+                "per_page",
+                "prev_cursor",
+                "total"
+            ]
+        },
+        "Payment": {
+            "properties": [
+                "amount",
+                "amount_refundable",
+                "amount_refunded",
+                "auto_retries_max_attempts",
+                "binary_mode",
+                "can_auto_retry_until",
+                "charge_date",
+                "created_at",
+                "currency",
+                "customer",
+                "description",
+                "effective_charged_date",
+                "estimated_accreditation_date",
+                "gateway",
+                "gateway_identifier",
+                "hosted_payment_url",
+                "id",
+                "livemode",
+                "logs",
+                "metadata",
+                "next_action",
+                "object",
+                "paid",
+                "payment_method",
+                "provider_rejection_code",
+                "recovery_link",
+                "refundable",
+                "refunds",
+                "rejection_code",
+                "response_message",
+                "retryable",
+                "return_url",
+                "session",
+                "status",
+                "submissions_count",
+                "subscription",
+                "subscription_payment_number",
+                "updated_at",
+                "updated_status"
+            ],
+            "deprecated": [
+                "recovery_link"
+            ]
+        },
+        "PaymentMethod": {
+            "properties": [
+                "card",
+                "cbu",
+                "created_at",
+                "customer_id",
+                "cvu",
+                "id",
+                "livemode",
+                "mercadopago",
+                "metadata",
+                "object",
+                "sepa_debit",
+                "transfer",
+                "type",
+                "updated_at",
+                "virtualpos"
+            ]
+        },
+        "Refund": {
+            "properties": [
+                "amount",
+                "created_at",
+                "currency",
+                "id",
+                "metadata",
+                "object",
+                "payment_id",
+                "reason",
+                "status",
+                "updated_at"
+            ]
+        },
+        "Sepa_debit": {
+            "properties": [
+                "bank",
+                "country",
+                "fingerprint",
+                "identification",
+                "last_four_digits",
+                "providers"
+            ]
+        },
+        "Session": {
+            "properties": [
+                "amount",
+                "binary_mode",
+                "completed_at",
+                "count",
+                "created_at",
+                "customer_email",
+                "customer_gateway_identifier",
+                "customer_id",
+                "customer_name",
+                "day_of_month",
+                "day_of_week",
+                "description",
+                "editable_amount",
+                "editable_count",
+                "extra_fields",
+                "extra_fields_customer",
+                "id",
+                "installments",
+                "interval",
+                "interval_unit",
+                "kind",
+                "link_id",
+                "livemode",
+                "max_installments",
+                "name_text",
+                "next_action",
+                "object",
+                "payment_gateway_identifier",
+                "payment_method_options",
+                "payment_method_types",
+                "public_uri",
+                "resource",
+                "smart_merge",
+                "success_url",
+                "supported_payment_methods",
+                "updated_at",
+                "user",
+                "uuid"
+            ]
+        },
+        "Subscription": {
+            "properties": [
+                "amount",
+                "auto_retries_max_attempts",
+                "can_auto_retry_until_day",
+                "count",
+                "created_at",
+                "currency",
+                "customer",
+                "day_of_month",
+                "day_of_week",
+                "description",
+                "first_date",
+                "id",
+                "interval",
+                "interval_unit",
+                "link_id",
+                "livemode",
+                "metadata",
+                "object",
+                "payment_method",
+                "session_id",
+                "start_date",
+                "status",
+                "upcoming_dates",
+                "updated_at"
+            ]
+        },
+        "Transfer": {
+            "properties": [
+                "providers",
+                "sender_id",
+                "sender_name"
+            ]
+        },
+        "VirtualPos": {
+            "properties": [
+                "gateway_id",
+                "providers",
+                "token"
+            ]
+        },
+        "Webhook": {
+            "properties": [
+                "created_at",
+                "enabled",
+                "enabled_events",
+                "failed_lately_count",
+                "id",
+                "livemode",
+                "object",
+                "secret",
+                "success_lately_count",
+                "updated_at",
+                "url"
+            ]
+        },
+        "WebhookDeliveryAttempt": {
+            "properties": [
+                "created_at",
+                "duration_ms",
+                "id",
+                "object",
+                "request",
+                "response",
+                "status_code",
+                "timeout",
+                "updated_at"
+            ]
+        },
+        "WebhookMessage": {
+            "properties": [
+                "attempts_left",
+                "created_at",
+                "delivery_attempts",
+                "event",
+                "id",
+                "next_attempt_at",
+                "object",
+                "status",
+                "updated_at",
+                "webhook"
+            ]
+        }
+    }
+}

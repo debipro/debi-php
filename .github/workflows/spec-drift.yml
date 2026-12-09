@@ -1,0 +1,23 @@
+name: Spec drift
+
+on:
+  schedule:
+    - cron: '0 11 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: Published OpenAPI spec matches the SDK contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+
+      - name: Compare the published spec with tests/Spec/openapi-contract.json
+        run: composer spec:check

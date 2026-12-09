@@ -111,7 +111,7 @@ try {
 
 ## Supported resources
 
-`$debi->customers`, `$debi->payments`, `$debi->subscriptions`, `$debi->mandates`,
+`$debi->account`, `$debi->customers`, `$debi->payments`, `$debi->subscriptions`, `$debi->mandates`,
 `$debi->paymentMethods`, `$debi->refunds`, `$debi->sessions`, `$debi->links`,
 `$debi->events`, `$debi->exports`, `$debi->imports`, `$debi->gateways`,
 `$debi->webhookEndpoints`, `$debi->billingPortalSessions`,
@@ -122,8 +122,9 @@ Each property returns a service exposing the standard set of CRUD-style methods
 actions). Responses are hydrated into typed `\Debi\Resource\*` objects.
 
 The wire surface is verified against the [Debi OpenAPI specification](https://debi.pro/docs/api):
-endpoint paths, HTTP methods, parameter names, and `object` discriminators all
-match the published spec.
+the test suite requires an SDK method for every operation in the published
+spec, sending its HTTP method and path, and a documented field for every
+property of each resource schema.
 
 ### Reading fields
 

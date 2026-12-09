@@ -34,6 +34,24 @@ Changes are grouped by topic below. The two that affect working code are
   endpoints. Marked BETA in the SDK as well as in the spec; subject to
   breaking change without notice.
 
+**Account, gateways, imports and webhook deliveries**
+- `Debi\Resource\Account` + `Debi\Service\AccountService`, exposed as
+  `$debi->account`: `retrieve()`, `update()` and `availablePaymentMethods()`.
+- `GatewayService::retrieve()`, `create()`, `update()` and
+  `createMercadoPago()`.
+- `ImportService::process()` and `cancel()`.
+- `PaymentMethodService::lookupBin()`, returning a `Debi\Resource\CreditCardBin`.
+- `Debi\Resource\WebhookMessage`, returned by `EventService::resend()` (one per
+  matching endpoint), `WebhookEndpointService::messages()` and
+  `WebhookEndpointService::resendMessage()`.
+
+**Spec contract**
+- `tests/Spec` holds the SDK to a committed contract extracted from the
+  published OpenAPI spec (`composer spec:sync`): every operation must map to an
+  SDK method that sends the spec's method and path, and every resource's
+  `@property` list must match its schema. A scheduled workflow runs
+  `composer spec:check` and fails when the published spec moves ahead.
+
 **Internals and examples**
 - `AbstractService::subResource()` helper for sub-resource paths that do not
   use the `/actions/{verb}` convention (e.g. `payment_methods/{id}/attach`).
@@ -113,16 +131,22 @@ should read:
   `customer` on the same resource.
 - `Session` documented `url`, `status` and `expires_at`, which the hosted page
   does not return: it is at `public_uri`, and a finished session is one with a
-  `completed_at`. `metadata`, however, is real — it is accepted on create,
-  stored on the session, and copied onto the produced payment/subscription/
-  mandate — so it stays documented (`customer_metadata` likewise lands on the
-  created customer). `installments`/`max_installments` apply only when `kind` is
-  `payment`; there is no `installment` session kind.
+  `completed_at`. `metadata` is accepted on create and copied onto the produced
+  payment/subscription/mandate, but the session itself never returns it, so
+  it is no longer documented as a `Session` field. `installments`/
+  `max_installments` apply only when `kind` is `payment`; there is no
+  `installment` session kind.
 - `Gateway` documented `name` and `enabled`; the API sends `provider` and the
   inverted `disabled`.
-- `PaymentMethod` gained the `mercadopago` instrument type alongside `card`,
-  `sepa_debit`, `cbu`, `cvu` and `transfer`. It is newer than the published
-  OpenAPI specification, which still lists only the other five.
+- `PaymentMethod` gained the `mercadopago` and `virtualpos` instrument types
+  alongside `card`, `sepa_debit`, `cbu`, `cvu` and `transfer`.
+- `Payment` gained `hosted_payment_url` and `return_url`; `recovery_link` is
+  deprecated in favour of `hosted_payment_url`, which carries the same value.
+- `Subscription` gained `can_auto_retry_until_day`, `session_id` and `link_id`;
+  `Export` gained `begin_date`, `end_date`, `records_count`, `omitted_payments`
+  and `downloaded_at`; `Import` gained `source_format`, `source_format_label`,
+  `clamped_charge_dates_count` and `reading_error_message`; `WebhookEndpoint`
+  gained `success_lately_count`.
 - `Refund` documented a `livemode` it never returns. `Export` and `Import`
   documented `object` and `resource` fields they never return.
 - JSON objects such as `metadata`, `next_action` and `batch_job` hydrate into
