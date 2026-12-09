@@ -7,8 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-09
+
 The whole surface has been reconciled against the published Debi OpenAPI
-specification (version `2025-10-02`). Parts of the pre-1.0 SDK described an API
+specification (version `2026-09-03`). Parts of the pre-1.0 SDK described an API
 that did not exist: endpoints that were never served, and resource fields that
 never appeared on the wire. Those are corrected here, and reading a field the
 API did not return no longer fails silently.
@@ -182,7 +184,7 @@ should read:
 - The suite fails on unexpected `E_USER_WARNING`s, so an SDK-internal read of a
   field the API does not return can no longer pass CI unnoticed.
 
-## [0.1.0] - 2026-05-16
+## 0.1.0 - 2026-05-16
 
 ### Added
 - First public release of the Debi PHP SDK.
@@ -202,5 +204,5 @@ should read:
 - `Debi\RequestOptions` for per-request overrides (idempotency key, API key,
   API version, custom headers) without breaking existing call sites.
 
-[Unreleased]: https://github.com/debipro/debi-php/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/debipro/debi-php/releases/tag/v0.1.0
+[Unreleased]: https://github.com/debipro/debi-php/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/debipro/debi-php/releases/tag/v0.2.0
