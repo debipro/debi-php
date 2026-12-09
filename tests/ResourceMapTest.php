@@ -25,6 +25,7 @@ final class ResourceMapTest extends TestCase
      */
     public static function resourceClassProvider(): iterable
     {
+        yield 'Account'          => [Resource\Account::class];
         yield 'Customer'         => [Resource\Customer::class];
         yield 'Payment'          => [Resource\Payment::class];
         yield 'Subscription'     => [Resource\Subscription::class];
@@ -38,6 +39,7 @@ final class ResourceMapTest extends TestCase
         yield 'Import'           => [Resource\Import::class];
         yield 'Gateway'                    => [Resource\Gateway::class];
         yield 'WebhookEndpoint'            => [Resource\WebhookEndpoint::class];
+        yield 'WebhookMessage'             => [Resource\WebhookMessage::class];
         yield 'BillingPortalSession'       => [Resource\BillingPortalSession::class];
         yield 'BillingPortalConfiguration' => [Resource\BillingPortalConfiguration::class];
     }

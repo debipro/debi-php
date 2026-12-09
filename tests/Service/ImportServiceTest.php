@@ -54,6 +54,18 @@ final class ImportServiceTest extends ServiceTestCase
     }
 
     #[Test]
+    public function process_and_cancel_hydrate_imports_without_an_object_discriminator(): void
+    {
+        $this->queueRaw(['id' => self::ID, 'status' => 'processing']);
+        $this->assertInstanceOf(Import::class, $this->service->process(self::ID));
+        $this->assertCalled('POST', '/v1/imports/' . self::ID . '/actions/process');
+
+        $this->queueRaw(['id' => self::ID, 'status' => 'cancelled']);
+        $this->assertInstanceOf(Import::class, $this->service->cancel(self::ID));
+        $this->assertCalled('POST', '/v1/imports/' . self::ID . '/actions/cancel');
+    }
+
+    #[Test]
     public function retrieve_hydrates_an_import_without_an_object_discriminator(): void
     {
         // See the equivalent export test: imports answer without `object`, so
