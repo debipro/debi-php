@@ -52,6 +52,8 @@
     "scripts": {
         "test": "phpunit",
         "analyse": "phpstan analyse",
+        "spec:sync": "php scripts/spec-contract.php sync",
+        "spec:check": "php scripts/spec-contract.php check",
         "ci": [
             "@analyse",
             "@test"
