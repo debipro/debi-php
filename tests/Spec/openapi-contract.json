@@ -1,7 +1,7 @@
 {
     "source": {
         "repository": "debipro/openapi",
-        "commit": "071f5135102db1f47144c0d7786325ee492ebe7b",
+        "commit": "fac4e8bc8a48bb2df55e9e4dfdfa5791711f022c",
         "spec_version": "2026-09-03"
     },
     "operations": {
@@ -690,6 +690,7 @@
                 "cvu",
                 "id",
                 "livemode",
+                "mercadopago",
                 "metadata",
                 "object",
                 "sepa_debit",
