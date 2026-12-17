@@ -1,7 +1,7 @@
 {
     "source": {
         "repository": "debipro/openapi",
-        "commit": "fac4e8bc8a48bb2df55e9e4dfdfa5791711f022c",
+        "commit": "34eecb138be9ff1839a3a867b674c638b701ffdd",
         "spec_version": "2026-09-03"
     },
     "operations": {
@@ -456,11 +456,7 @@
         },
         "CreditCardBin": {
             "properties": [
-                "country",
-                "funding",
-                "issuer",
                 "length",
-                "name",
                 "network",
                 "validation"
             ]

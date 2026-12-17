@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-16
+
+### Fixed
+
+- `CreditCardBin` no longer declares `issuer`, `funding`, `country` and
+  `name`. `payment_methods->lookupBin()` only ever returns `network`, `length`
+  and `validation`, so reading the others raised a strict property access
+  warning.
+
 ## [0.2.1] - 2026-12-16
 
 ### Fixed
@@ -216,6 +225,7 @@ should read:
 - `Debi\RequestOptions` for per-request overrides (idempotency key, API key,
   API version, custom headers) without breaking existing call sites.
 
-[Unreleased]: https://github.com/debipro/debi-php/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/debipro/debi-php/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/debipro/debi-php/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/debipro/debi-php/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/debipro/debi-php/releases/tag/v0.2.0
