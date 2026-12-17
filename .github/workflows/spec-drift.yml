@@ -2,7 +2,7 @@ name: Spec drift
 
 on:
   schedule:
-    - cron: '0 11 * * 1-5'
+    - cron: '23 6 * * *'
   workflow_dispatch:
 
 jobs:
