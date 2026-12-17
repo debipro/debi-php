@@ -171,7 +171,9 @@ final class OperationCoverageTest extends TestCase
             $this->markTestSkipped("{$operationId} is not in the spec; reported by every_spec_operation_has_an_sdk_method.");
         }
 
-        $http = (new FakeHttpClient())->queue(new Response(200, '{"data":[]}', []));
+        $http = (new FakeHttpClient())
+            ->queue(new Response(200, '{"data":[]}', []))
+            ->queue(new Response(200, '{"data":[]}', []));
         $debi = new DebiClient(['api_key' => 'sk_test', 'api_base' => self::API_BASE, 'http_client' => $http]);
 
         try {
@@ -181,7 +183,7 @@ final class OperationCoverageTest extends TestCase
             // does not hydrate into every method's return type.
         }
 
-        $request = $http->lastCall();
+        $request = $http->calls[0];
         $this->assertSame(
             [$operation['method'], self::API_BASE . str_replace('{id}', self::ID, $operation['path'])],
             [$request['method'], strtok($request['url'], '?')],

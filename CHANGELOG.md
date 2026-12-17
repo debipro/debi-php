@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-16
+
+### Fixed
+
+- Action methods no longer throw a `TypeError` after the action succeeds:
+  `subscriptions->cancel|pause|resume`, `payments->confirm|cancel|retry|stopAutoRetrying`,
+  `customers->archive|restore`, `gateways->enable|disable` and
+  `mandates->revoke|restore`. The API answers these with `{"message": ...}`
+  or an empty 202 instead of the resource, so the SDK now retrieves the
+  resource after the action and returns it with its updated state. This costs
+  one extra `GET` per action call.
+
 ## [0.2.0] - 2026-12-09
 
 The whole surface has been reconciled against the published Debi OpenAPI
@@ -204,5 +216,6 @@ should read:
 - `Debi\RequestOptions` for per-request overrides (idempotency key, API key,
   API version, custom headers) without breaking existing call sites.
 
-[Unreleased]: https://github.com/debipro/debi-php/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/debipro/debi-php/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/debipro/debi-php/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/debipro/debi-php/releases/tag/v0.2.0

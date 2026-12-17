@@ -75,9 +75,7 @@ final class GatewayService extends AbstractService
      */
     public function enable(string $id, array|RequestOptions|null $opts = null): Gateway
     {
-        /** @var Gateway $obj */
-        $obj = $this->customAction('enable', self::BASE, $id, [], $opts);
-        return $obj;
+        return $this->resourceAction('enable', self::BASE, $id, Gateway::class, $opts);
     }
 
     /**
@@ -85,8 +83,6 @@ final class GatewayService extends AbstractService
      */
     public function disable(string $id, array|RequestOptions|null $opts = null): Gateway
     {
-        /** @var Gateway $obj */
-        $obj = $this->customAction('disable', self::BASE, $id, [], $opts);
-        return $obj;
+        return $this->resourceAction('disable', self::BASE, $id, Gateway::class, $opts);
     }
 }
