@@ -13,10 +13,6 @@ use Debi\DebiObject;
  * @property ?string $network
  * @property ?int    $length
  * @property ?string $validation
- * @property ?string $issuer
- * @property ?string $funding
- * @property ?string $country
- * @property ?string $name
  */
 final class CreditCardBin extends DebiObject
 {
