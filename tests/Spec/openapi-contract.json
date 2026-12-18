@@ -1,7 +1,7 @@
 {
     "source": {
         "repository": "debipro/openapi",
-        "commit": "34eecb138be9ff1839a3a867b674c638b701ffdd",
+        "commit": "7e22654d64bc100a337be5ebf8fbaccffd356e3b",
         "spec_version": "2026-09-03"
     },
     "operations": {
@@ -607,6 +607,7 @@
                 "customer",
                 "deleted_at",
                 "id",
+                "link_id",
                 "livemode",
                 "metadata",
                 "object",
@@ -650,6 +651,7 @@
                 "gateway_identifier",
                 "hosted_payment_url",
                 "id",
+                "link_id",
                 "livemode",
                 "logs",
                 "metadata",

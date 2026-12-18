@@ -45,6 +45,7 @@ use Debi\DebiObject;
  * @property ?string       $subscription_payment_number
  * @property ?string       $gateway                      id of the Gateway that processed this payment
  * @property ?string       $session                      id of the Session that created this payment
+ * @property ?string       $link_id                      the Link this payment came from: its own checkout's, or its subscription's
  * @property PaymentMethod $payment_method
  * @property string        $gateway_identifier
  * @property ?bool         $binary_mode
