@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-18
+
+### Added
+
+- `Mandate` and `Payment` document `link_id`: the id of the Link the resource
+  came from, or `null` when it was created through the API or the dashboard.
+  A subscription's charges carry the subscription's `link_id`. Filter the
+  lists with `mandates->all(['link_id' => $linkId])` and
+  `payments->all(['link_id' => $linkId])`.
+
 ## [0.2.2] - 2026-12-16
 
 ### Fixed
@@ -225,7 +235,8 @@ should read:
 - `Debi\RequestOptions` for per-request overrides (idempotency key, API key,
   API version, custom headers) without breaking existing call sites.
 
-[Unreleased]: https://github.com/debipro/debi-php/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/debipro/debi-php/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/debipro/debi-php/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/debipro/debi-php/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/debipro/debi-php/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/debipro/debi-php/releases/tag/v0.2.0

@@ -22,6 +22,7 @@ use Debi\DebiObject;
  * @property string         $status
  * @property Customer       $customer
  * @property PaymentMethod  $payment_method
+ * @property ?string        $link_id         the Link whose checkout created this mandate, if any
  * @property ?DebiObject    $metadata
  * @property string         $created_at
  * @property string         $updated_at
