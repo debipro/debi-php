@@ -45,6 +45,14 @@ final class MandateServiceTest extends ServiceTestCase
     }
 
     #[Test]
+    public function update_puts_to_the_singular_endpoint(): void
+    {
+        $this->queueObject('mandate', self::ID);
+        $this->assertInstanceOf(Mandate::class, $this->service->update(self::ID, ['metadata' => ['contract' => 'A-123']]));
+        $this->assertCalled('PUT', '/v1/mandates/' . self::ID);
+    }
+
+    #[Test]
     public function search_hits_the_search_subpath(): void
     {
         $this->queueEmptyList();

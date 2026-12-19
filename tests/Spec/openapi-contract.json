@@ -1,7 +1,7 @@
 {
     "source": {
         "repository": "debipro/openapi",
-        "commit": "7e22654d64bc100a337be5ebf8fbaccffd356e3b",
+        "commit": "1bddf91607366317ac2d798c65d54c2b35b5f6af",
         "spec_version": "2026-09-03"
     },
     "operations": {
@@ -164,6 +164,10 @@
         "MandatesSearch": {
             "method": "GET",
             "path": "/v1/mandates/search"
+        },
+        "MandatesUpdateMandate": {
+            "method": "PUT",
+            "path": "/v1/mandates/{id}"
         },
         "PaymentMethodsCreatePaymentMethod": {
             "method": "POST",

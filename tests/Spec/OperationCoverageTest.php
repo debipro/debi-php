@@ -84,6 +84,7 @@ final class OperationCoverageTest extends TestCase
             'MandatesRestoreMandate' => fn (DebiClient $debi) => $debi->mandates->restore($id),
             'MandatesRevokeMandate' => fn (DebiClient $debi) => $debi->mandates->revoke($id),
             'MandatesSearch' => fn (DebiClient $debi) => $debi->mandates->search([]),
+            'MandatesUpdateMandate' => fn (DebiClient $debi) => $debi->mandates->update($id, []),
 
             'PaymentMethodsCreatePaymentMethod' => fn (DebiClient $debi) => $debi->paymentMethods->create([]),
             'PaymentMethodsGetPaymentMethod' => fn (DebiClient $debi) => $debi->paymentMethods->retrieve($id),
