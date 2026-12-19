@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   A subscription's charges carry the subscription's `link_id`. Filter the
   lists with `mandates->all(['link_id' => $linkId])` and
   `payments->all(['link_id' => $linkId])`.
+- `mandates->update($id, ['metadata' => [...]])`. Only `metadata` can be
+  updated, and it replaces the current metadata; send `null` to clear it.
 
 ## [0.2.2] - 2026-12-16
 

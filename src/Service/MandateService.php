@@ -47,6 +47,19 @@ final class MandateService extends AbstractService
     }
 
     /**
+     * Only `metadata` can be updated, and it replaces the current metadata.
+     *
+     * @param array<int|string,mixed>                 $params
+     * @param array<string,mixed>|RequestOptions|null $opts
+     */
+    public function update(string $id, array $params, array|RequestOptions|null $opts = null): Mandate
+    {
+        /** @var Mandate $obj */
+        $obj = $this->request('PUT', self::BASE . '/' . $id, $params, $opts);
+        return $obj;
+    }
+
+    /**
      * @param array<int|string,mixed>                 $params
      * @param array<string,mixed>|RequestOptions|null $opts
      */
